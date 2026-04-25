@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財團法人張老師基金會</title>
+    <style>
+        :root {
+            --red-color: #ff5e57;
+            --blue-color: #3c40c6;
+            --yellow-bg: #fff9e6;
+            --sticky-note: #feff9c;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--yellow-bg);
+            background-image:
+                radial-gradient(#ffffff 20%, transparent 20%),
+                radial-gradient(#ffffff 20%, transparent 20%);
+            background-position: 0 0, 25px 25px;
+            background-size: 50px 50px;
+            position: relative;
+            padding: 20px;
+        }
+
+        body::before,
+        body::after {
+            position: absolute;
+            color: #fff;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before { content: "✿"; top: 10%; left: 10%; font-size: 30px; }
+        body::after  { content: "✿"; bottom: 15%; right: 15%; font-size: 40px; }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .page { display: none; text-align: center; }
+        .active { display: block; animation: fadeIn 0.5s forwards; }
+
+        h1 {
+            color: #57606f;
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 2px white;
+        }
+
+        .btn-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+        .btn-red  { background-color: var(--red-color); }
+        .btn-blue { background-color: var(--blue-color); }
+
+        .card-stage {
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .falling-card {
+            width: 220px;
+            height: 320px;
+            background: white;
+            border: 8px solid #fbc531;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #353b48;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(-800px) rotate(-15deg);
+        }
+        .drop-anim { animation: cardDrop 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        @keyframes cardDrop { to { transform: translateY(0) rotate(0deg); opacity: 1; } }
+
+        .sticky-note-paper {
+            background: linear-gradient(135deg, #feff9c 81%, #f1da36 100%);
+            padding: 40px 30px;
+            width: 300px;
+            min-height: 300px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.15);
+            transform: rotate(1deg);
+            border-bottom-right-radius: 60px 5px;
+        }
+        .sticky-note-paper::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0;
+            border-width: 0 30px 30px 0;
+            border-style: solid;
+            border-color: #fff #fff var(--yellow-bg) var(--yellow-bg);
+            box-shadow: -3px 3px 5px rgba(0,0,0,0.05);
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: transparent;
+            border: none;
+            font-family: "Courier New", monospace;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            outline: none;
+            resize: none;
+            color: #4b4b4b;
+        }
+        .btn-confirm {
+            margin-top: 20px;
+            background: #2f3542;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-confirm:hover { background: #1e2229; }
+
+        .success-msg {
+            font-size: 2rem;
+            color: #2ed573;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="page1" class="page active">
+        <h1>財團法人張老師基金會</h1>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn-circle btn-red"  onclick="goPage(2)">小卡</button>
+            <button type="button" class="btn-circle btn-blue" onclick="goPage(3)">說說話</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="card-stage">
+            <div id="targetCard" class="falling-card">情緒小卡</div>
+        </div>
+        <button type="button" class="btn-confirm" onclick="goPage(1)">回首頁</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="sticky-note-paper">
+            <textarea id="msgBox" aria-label="想對張老師說的話" placeholder="親愛的張老師..."></textarea>
+            <button type="button" class="btn-confirm" onclick="submitMsg()">確定</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="success-msg">張老師已收到</div>
+        <p style="color: #747d8c; margin-top: 20px;">謝謝你願意分享你的心情。</p>
+        <button type="button" class="btn-confirm" onclick="goPage(1)">回首頁</button>
+    </div>
+</div>
+
+<script>
+    function goPage(num) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + num).classList.add('active');
+
+        const card = document.getElementById('targetCard');
+        if (num === 2) {
+            card.classList.remove('drop-anim');
+            void card.offsetWidth; // 強制 reflow，確保動畫重新觸發
+            card.classList.add('drop-anim');
+        }
+
+        if (num === 1) {
+            const box = document.getElementById('msgBox');
+            if (box) box.value = '';
+            card.classList.remove('drop-anim');
+        }
+    }
+
+    function submitMsg() {
+        const box = document.getElementById('msgBox');
+        if (!box.value.trim()) {
+            box.focus();
+            box.placeholder = '寫點什麼再送出吧 :)';
+            return;
+        }
+        goPage(4);
+    }
+</script>
+
+</body>
+</html>
